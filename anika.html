@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Anika ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(45deg,#ff4e50,#fc913a);
+    color:white;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.hidden{
+    display:none;
+}
+
+#final{
+    font-size:38px;
+    animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #fff; }
+    to{ text-shadow:0 0 30px red; }
+}
+
+#noBtn{
+    position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="welcome">Hey Anika ❤️</h1>
+<h2 id="question">Someone wants to say something...</h2>
+<button onclick="start()">Click to Continue 💌</button>
+
+<div id="choices" class="hidden">
+    <h2>Anika, what do you think about Anshul? 😌</h2>
+    <button onclick="nextStep()">He is Cute 💕</button>
+    <button onclick="nextStep()">He is Special 😘</button>
+    <button onclick="nextStep()">Maybe I Like Him ❤️</button>
+</div>
+
+<div id="proposal" class="hidden">
+    <h2>Anika... will you be Anshul's forever? 💍</h2>
+    <button onclick="showLove()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+</div>
+
+<div id="final" class="hidden">
+    ❤️ ANIKA I LOVE YOU ❤️<br>
+    - Yours Anshul 😘
+</div>
+
+<script>
+function start(){
+    document.querySelector("button").classList.add("hidden");
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("question").classList.add("hidden");
+    document.getElementById("choices").classList.remove("hidden");
+}
+
+function nextStep(){
+    document.getElementById("choices").classList.add("hidden");
+    document.getElementById("proposal").classList.remove("hidden");
+}
+
+function showLove(){
+    document.getElementById("proposal").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+}
+
+function moveNo(){
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    document.getElementById("noBtn").style.left = x + "px";
+    document.getElementById("noBtn").style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
